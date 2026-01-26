@@ -25,7 +25,7 @@ class TodoItem extends StatelessWidget {
           borderRadius: BorderRadius.circular(12.0),
           boxShadow: [
             BoxShadow(
-              color: Colors.grey.withOpacity(0.5),
+              color: Colors.grey.withValues(alpha: 0.5),
               spreadRadius: 2,
               blurRadius: 5,
               offset: const Offset(0, 3),
@@ -34,17 +34,17 @@ class TodoItem extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Checkbox(
-              value: inChecked,
-              onChanged: onChanged
-              ),
-              Text(todoText,
+            Checkbox(value: inChecked, onChanged: onChanged),
+            Text(
+              todoText,
               style: TextStyle(
                 fontSize: 18.0,
                 color: Colors.white,
-                decoration: inChecked ? TextDecoration.lineThrough : null,
+                decoration: inChecked ? TextDecoration.lineThrough : TextDecoration.none,
+                fontWeight: FontWeight.bold,
               ),
-              ),],
+            ),
+          ],
         ),
       ),
     );
