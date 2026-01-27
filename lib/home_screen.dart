@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
+import 'package:todo_app/database/database.dart';
 import 'package:todo_app/utils/dialog_box.dart';
 import 'package:todo_app/utils/todo_item.dart';
 
@@ -12,15 +14,38 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final _controller = TextEditingController();
 
-  List todoList = [
-    ["TODO", false],
-    ["TODO", false],
-  ];
+  final _mybox = Hive.box('todoBox');
+  TodoDataBase db = TodoDataBase();
+
+  @override
+  void initState() {
+    //if this is the first time ever opening the app, then create default data
+    if (_mybox.get("TODOLIST") == null) {
+      db.createInitialData();
+    } else {
+      //there already exists data
+      db.loadData();
+    }
+    super.initState();
+  }
+
+  // List todoList = [
+  //   ["TODO", false],
+  //   ["TODO", false],
+  // ];
+
+  void deleteTask(int index) {
+    setState(() {
+      db.todoList.removeAt(index);
+    });
+    db.updateDatabase();
+  }
 
   void checkedChanged(bool? value, int index) {
     setState(() {
-      todoList[index][1] = !todoList[index][1];
+      db.todoList[index][1] = !db.todoList[index][1];
     });
+    db.updateDatabase();
   }
 
   void onChanged(bool? value) {
@@ -30,10 +55,11 @@ class _HomeScreenState extends State<HomeScreen> {
   //this is used to save the new task
   void saveNewTask() {
     setState(() {
-      todoList.add([_controller.text, false]);
+      db.todoList.add([_controller.text, false]);
       _controller.clear();
       Navigator.of(context).pop();
     });
+    db.updateDatabase();
   }
 
   void createNewTask() {
@@ -68,12 +94,12 @@ class _HomeScreenState extends State<HomeScreen> {
       body: ListView.builder(
         itemBuilder: (context, index) {
           return TodoItem(
-            todoText: todoList[index][0],
-            inChecked: todoList[index][1],
+            todoText: db.todoList[index][0],
+            inChecked: db.todoList[index][1],
             onChanged: (value) => checkedChanged(value, index),
           );
         },
-        itemCount: todoList.length,
+        itemCount: db.todoList.length,
       ),
     );
   }

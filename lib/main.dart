@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
+
 import 'package:todo_app/home_screen.dart';
 
-void main() {
+
+void main() async {
+  await Hive.initFlutter();
+
+  var box = await Hive.openBox('todoBox');
   runApp(const MyApp());
 }
 
