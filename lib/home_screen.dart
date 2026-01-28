@@ -94,6 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: ListView.builder(
         itemBuilder: (context, index) {
           return TodoItem(
+            onPressed: (context) => deleteTask(index),
             todoText: db.todoList[index][0],
             inChecked: db.todoList[index][1],
             onChanged: (value) => checkedChanged(value, index),

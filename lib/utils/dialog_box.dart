@@ -19,7 +19,7 @@ class DialogBox extends StatelessWidget {
     return AlertDialog(
       backgroundColor: Colors.deepPurple[400],
       content: SizedBox(
-        height: 120,
+        height: 120, 
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [

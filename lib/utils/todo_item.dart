@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:slidable_flutter/slidable_flutter.dart';
+
+import 'package:flutter_slidable/flutter_slidable.dart';
 
 class TodoItem extends StatelessWidget {
   final bool inChecked;
@@ -7,11 +8,14 @@ class TodoItem extends StatelessWidget {
 
   final Function(bool?)? onChanged; // this function will be called when checkbox is tapped
 
+  final Function(BuildContext)? onPressed; // this function will be called when delete action is triggered
+
   const TodoItem({
     super.key,
     required this.inChecked,
     required this.todoText,
     required this.onChanged,
+    required this.onPressed,
   });
 
   @override
@@ -19,6 +23,16 @@ class TodoItem extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Slidable(
+        endActionPane: ActionPane(motion: const StretchMotion(), children: [
+          SlidableAction(
+            onPressed: onPressed,
+            backgroundColor: Colors.red,
+            foregroundColor: Colors.white,
+            icon: Icons.delete,
+            label: 'Delete',
+            borderRadius: BorderRadius.circular(12.0),
+          ),
+        ]),
         child: Container(
           padding: const EdgeInsets.all(16.0),
           margin: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
